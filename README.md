@@ -1,5 +1,7 @@
 # PR Review Agent
 
+[![CI](https://github.com/rexwhg/pr-review-agent/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/rexwhg/pr-review-agent/actions/workflows/ci.yml)
+
 Evidence-driven pull request code review orchestration with bounded repository context retrieval, deterministic Git-object citation checks, and conservative claim-level verification.
 
 ## Architecture
