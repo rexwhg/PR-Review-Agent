@@ -27,6 +27,9 @@ def _bindings(tree, package):
         found[name] = (node, target) if node and name not in found else None
 
     top = set(tree.body)
+    # A single top-level `name = value` keeps its statement so getattr can fold a constant attribute name.
+    simple = {node.targets[0]: node for node in tree.body
+              if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)}
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             prefix = ""
@@ -51,12 +54,26 @@ def _bindings(tree, package):
         elif isinstance(node, (ast.Name, ast.Attribute)) and isinstance(node.ctx, (ast.Store, ast.Del)):
             parts = _qualified(node)
             if parts:
-                bind(parts[0])
+                bind(parts[0], simple.get(node))
         elif isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
             bind(node.name)
         elif isinstance(node, ast.MatchMapping):
             bind(node.rest)
     return found
+
+
+def _string(node):
+    """Fold string literals joined by +. Iterative so deep chains cannot exhaust the stack."""
+    parts, stack = [], [node]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            stack += [node.right, node.left]
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            parts.append(node.value)
+        else:
+            return None
+    return "".join(parts)
 
 
 def _calls(tree, bindings):
@@ -66,12 +83,16 @@ def _calls(tree, bindings):
         parts = _qualified(node.func)
         fn = node.func
         if (isinstance(fn, ast.Call) and isinstance(fn.func, ast.Name) and fn.func.id == "getattr"
-                and "getattr" not in bindings and len(fn.args) == 2 and not fn.keywords
-                and isinstance(fn.args[1], ast.Constant) and isinstance(fn.args[1].value, str)
-                and fn.args[1].value.isidentifier()):
+                and "getattr" not in bindings and len(fn.args) == 2 and not fn.keywords):
+            attr = fn.args[1]
+            if isinstance(attr, ast.Name) and bindings.get(attr.id):
+                statement = bindings[attr.id][0]
+                # Only a unique module constant assigned before the call names the attribute.
+                attr = statement.value if isinstance(statement, ast.Assign) and statement.lineno < node.lineno else None
+            attr = _string(attr) if attr else None
             receiver = _qualified(fn.args[0])
-            if receiver:
-                parts = [*receiver, fn.args[1].value]
+            if receiver and attr and attr.isidentifier():
+                parts = [*receiver, attr]
         if parts and bindings.get(parts[0]):
             statement, prefix = bindings[parts[0]]
             if prefix and statement.lineno < node.lineno:
@@ -172,7 +193,7 @@ class BindingContext(RepoContext):
             tree = _parse("\n".join(lines))
             package = module if entry[3].endswith("/__init__.py") else module.rpartition(".")[0]
             binding = _bindings(tree, package).get(symbol) if tree else None
-            if not binding:
+            if not binding or isinstance(binding[0], ast.Assign):
                 return []
             node, current = binding
             add(entry, lines, node)

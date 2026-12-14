@@ -68,6 +68,12 @@ def cases():
         yield name, {CLIENT: text}, chain
     yield "getattr_alias", {CLIENT: "import library.api as service\ngetattr(service, 'submit')(3)\n"}, chain + [(CLIENT, 1), (CLIENT, 2)]
     yield "computed", {CLIENT: "from library import api\nname = 'sub' + 'mit'\ngetattr(api, name)(3)\n"}, chain + [(CLIENT, 1), (CLIENT, 3)]
+    for name, text in {
+        "computed_rebound": "from library import api\nname = 'submit'\nname = 'other'\ngetattr(api, name)(3)\n",
+        "computed_late": "from library import api\ndef run(): return getattr(api, name)(3)\nname = 'submit'\n",
+        "computed_other_attr": "from library import api\nname = 'submit' + '_all'\ngetattr(api, name)(3)\n",
+    }.items():
+        yield name, {CLIENT: text}, chain
 
 
 def checkout(repo, files):

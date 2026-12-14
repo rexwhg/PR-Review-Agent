@@ -70,6 +70,7 @@ class PythonBindingsTest(unittest.TestCase):
         for delta in ({TEST: SOURCE.replace('api.submit(1', 'api = other; api.submit(1')},
                       {TEST: SOURCE.replace('api.submit(1', 'def test_it(api): api.submit(1')},
                       {API: 'from .handler import submit\nsubmit = other\n'},
+                      {API: 'submit = factory()\n'},
                       {HANDLER: 'from library.api import submit\n'},
                       {HANDLER: 'def submit(:\n'},
                       {'src/library/api/__init__.py': 'def submit(): pass\n'}):
@@ -89,6 +90,25 @@ class PythonBindingsTest(unittest.TestCase):
                 rows = self.review()['tools'][1]['results']
                 self.assertEqual([r['text'] for r in rows if r['path'] == CLIENT],
                                  ['from library import api', call] if expected else [])
+
+    def test_getattr_folds_unique_module_string_constant(self):
+        deep = 'name = ' + ' + '.join(["''"] * 3000) + " + 'submit'"
+        for body, expected in (("name = 'sub' + 'mit'\ngetattr(api, name)(3)", [1, 3]),
+                               ("getattr(api, 'sub' + 'mit')(3)", [1, 2]),
+                               (deep + "\ngetattr(api, name)(3)", [1, 3]),
+                               ("name = 'submit'\nname = 'other'\ngetattr(api, name)(3)", []),
+                               ("name = 'sub'\nname += 'mit'\ngetattr(api, name)(3)", []),
+                               ("def run(): return getattr(api, name)(3)\nname = 'submit'", []),
+                               ("if flag:\n    name = 'submit'\ngetattr(api, name)(3)", []),
+                               ("name = prefix + 'mit'\ngetattr(api, name)(3)", []),
+                               ("name = 'submit'\ndef run(name): return getattr(api, name)(3)", []),
+                               ("name = 'submit' + '_all'\ngetattr(api, name)(3)", []),
+                               ("name = 'submit'\nhandler = getattr(api, name)", [])):
+            with self.subTest(body=body[-60:]):
+                self.commit({CLIENT: 'from library import api\n' + body + '\n'})
+                rows = self.review()['tools'][1]['results']
+                self.assertEqual([r['path'] for r in rows][:2], [API, HANDLER])
+                self.assertEqual([r['start_line'] for r in rows if r['path'] == CLIENT], expected)
 
     def test_denied_roots_and_nonregular_files(self):
         (self.repo / 'src/link.py').symlink_to('library/api.py')
