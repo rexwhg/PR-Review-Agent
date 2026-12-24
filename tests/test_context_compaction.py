@@ -233,8 +233,12 @@ class ContextCompactionTest(unittest.TestCase):
                 kept = [span for span in spans(self.folded([record(lines)])) if span[2]]
                 self.assertEqual(kept, [(line, line, True)])
 
-    def test_docstring_tail_is_not_an_fstring_opening(self):
-        for tail in ('    text f"""', '    see (x) f"""', '    end. f"""', 'f"""'):
+    def test_docstring_tail_is_not_a_string_opening(self):
+        for tail in (
+            prefix + marker
+            for prefix in ("    text ", "    see (x) ", "    end. ", "    see ... ", "")
+            for marker in ('f"""', '"""')
+        ):
             with self.subTest(tail):
                 lines = [tail, "def real():", '    """Doc."""', *filler(20)]
                 output = self.folded([record(lines, start=50)])

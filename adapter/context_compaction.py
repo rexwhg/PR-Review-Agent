@@ -14,11 +14,11 @@ BRACKETS = {")": "(", "]": "[", "}": "{"}
 
 
 def _expects_string(token):
-    """Tell an f-string opening from a cut docstring whose last word is a bare f."""
+    """Reject ambiguous string openings after a cut docstring."""
     if token is None:
         return False
     if token.type == tokenize.OP:
-        return token.string not in (")", "]", "}", ".")
+        return token.string not in (")", "]", "}", ".", "...")
     return keyword.iskeyword(token.string) or (
         tokenize.tok_name[token.type] in ("STRING", "FSTRING_END")
     )
@@ -40,9 +40,12 @@ def _string_lines(lines):
                 kind = tokenize.tok_name[token.type]
                 if kind == "ERRORTOKEN":
                     break
-                if kind == "FSTRING_START":
+                if kind == "FSTRING_START" or (
+                    kind == "STRING" and token.start[0] != token.end[0]
+                ):
                     if first > 1 and not opened and not _expects_string(previous):
                         break
+                if kind == "FSTRING_START":
                     opened.append(token.start[0])
                 elif kind in ("STRING", "FSTRING_END"):
                     start = token.start[0] if kind == "STRING" else opened.pop()

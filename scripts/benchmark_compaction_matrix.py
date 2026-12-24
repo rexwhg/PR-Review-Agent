@@ -109,11 +109,13 @@ def require(condition, message):
 
 def records(request):
     # An unchanged request still has two populated result envelopes.
-    return [
-        row
-        for msg in request["messages"][3:-1:2]
-        for row in json.loads(msg["content"].rsplit("\n", 1)[1])
-    ]
+    rows = []
+    for msg in request["messages"][3:-1:2]:
+        body = msg["content"].partition("\nSearches with zero matches (not errors): ")[
+            0
+        ]
+        rows.extend(json.loads(body.rsplit("\n", 1)[1]))
+    return rows
 
 
 def positions(rows):
@@ -301,6 +303,8 @@ def summarize(rows, strategy):
         },
         expected=sum(r["expected"] for r in rows),
         sent_expected=sum(r["expected"] for r in sent),
+        common_retained=sum(r["arms"][strategy]["retained"] for r in common),
+        common_expected=sum(r["expected"] for r in common),
         delta=distribution([r["arms"][strategy]["delta"] for r in sent]),
         common_delta=distribution([r["arms"][strategy]["delta"] for r in common]),
     )
