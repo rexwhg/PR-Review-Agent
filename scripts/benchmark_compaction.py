@@ -52,22 +52,27 @@ def score(context, rows, expected):
     retained = set()
     visible = wrong = indexed = 0
     for row in rows:
-        if "text" not in row:
-            indexed += 1
-            repo_review_compact.reread(context, row)
-            continue
-        # Evaluation only. Compare every displayed line, not the packer's pin count.
+        # The evaluator reads fixed Git objects, outside the Reviewer's tool budget.
+        commit = row["commit"]
+        if commit not in context.commits.values():
+            raise ValueError("unrelated revision")
         first, last = row["start_line"], row["end_line"]
-        (source,) = context._read(context.commits["head"], row["path"], first, last)
+        (source,) = context._read(commit, row["path"], first, last)
+        if "text" not in row:
+            if row != {k: v for k, v in source.items() if k != "text"}:
+                raise ValueError("stale evidence index")
+            indexed += 1
+            continue
         lines = row["text"].split("\n")
+        original = source["text"].split("\n")
         if len(lines) != last - first + 1:
             raise ValueError("line count drift")
         for offset, text in enumerate(lines):
             visible += 1
-            key = (row["path"], first + offset)
+            key = (commit, row["path"], first + offset)
             if (
                 any(row[k] != source[k] for k in ("commit", "blob", "line_count"))
-                or text != source["text"].split("\n")[offset]
+                or text != original[offset]
             ):
                 wrong += 1
             elif key in expected:
@@ -97,7 +102,7 @@ def benchmark(*, inject_regression=False):
             raw_prompt=counter.count(repo_review.compact(requests[-1])),
             raw_context=baseline["context_tokens"],
         )
-        expected = {(path, n) for path in PATHS for n in (1, 2)}
+        expected = {(pr["head"], path, n) for path in PATHS for n in (1, 2)}
         for strategy in ("truncate", "window", "evidence"):
             trace, delivered = execute(
                 repo, inputs, ops, counter, strategy=strategy, target_tokens=TARGET
@@ -167,7 +172,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     result = benchmark()
+    check(result)
     with args.output.open("x") as output:
         json.dump(result, output, indent=2)
     print(json.dumps(result, indent=2))
-    check(result)

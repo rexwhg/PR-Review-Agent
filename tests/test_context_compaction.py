@@ -153,6 +153,13 @@ class ContextCompactionTest(unittest.TestCase):
             [(1, 20, False), (21, 23, True), (24, 43, False)],
         )
 
+    def test_pseudo_definition_in_string_does_not_pin_following_source(self):
+        lines = ['DOC = """', "def pseudo_example(x", '"""', "def real():", *filler(20)]
+        self.assertEqual(
+            spans(self.folded([record(lines)])),
+            [(1, 3, False), (4, 4, True), (5, 24, False)],
+        )
+
     def test_overlaps_are_removed_in_input_order(self):
         lines = filler(40)
         records = [

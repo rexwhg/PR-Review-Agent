@@ -5,11 +5,28 @@ import re
 import tokenize
 
 from adapter.repo_context import MAX_BYTES, MAX_READ_LINES
-
 from adapter.repo_review import MAX_CONTEXT_TOKENS, compact
 
 IDENTITY = ("commit", "blob", "path")
 SIGNATURE = re.compile(r"\s*(?:async\s+def|def|class)\b")
+
+
+def _string_lines(lines):
+    """Exclude only string interiors observed within one contiguous excerpt."""
+    inside = set()
+    for first in lines:
+        if first - 1 in lines:
+            continue
+        numbers = itertools.takewhile(lines.__contains__, itertools.count(first))
+        source = (lines[n] + "\n" for n in numbers)
+        try:
+            for token in tokenize.generate_tokens(lambda: next(source, "")):
+                if token.type == tokenize.STRING:
+                    inside.update(range(first + token.start[0], first + token.end[0]))
+        except (tokenize.TokenError, IndentationError):
+            # A partial excerpt may start or stop inside another statement.
+            continue
+    return inside
 
 
 def _signature(lines, start):
@@ -39,8 +56,9 @@ def _evidence(records, files, pins):
     keep = set(pins)
     for key, lines in files.items():
         if key[2].endswith((".py", ".pyi")):
+            inside = _string_lines(lines)
             for start, text in lines.items():
-                if SIGNATURE.match(text):
+                if start not in inside and SIGNATURE.match(text):
                     keep.update((*key, line) for line in _signature(lines, start))
     output, seen = [], set()
     for record in records:
@@ -70,16 +88,20 @@ def _evidence(records, files, pins):
     return output
 
 
+def validate_options(target_tokens, strategy):
+    if type(target_tokens) is not int or not 0 < target_tokens <= MAX_CONTEXT_TOKENS:
+        raise ValueError("invalid target tokens")
+    if strategy not in ("truncate", "window", "evidence"):
+        raise ValueError("unknown strategy")
+
+
 def pack(records, pins, counter, target_tokens, strategy):
     """Return records fitting the budget; ranges without text are indexes to read back.
 
     truncate/window keep the longest fitting prefix/suffix of whole records and ignore pins.
     evidence keeps pinned lines and Python signatures verbatim and folds every other line.
     """
-    if type(target_tokens) is not int or not 0 < target_tokens <= MAX_CONTEXT_TOKENS:
-        raise ValueError("invalid target tokens")
-    if strategy not in ("truncate", "window", "evidence"):
-        raise ValueError("unknown strategy")
+    validate_options(target_tokens, strategy)
 
     def fits(output):
         value = compact(output)

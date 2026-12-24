@@ -3,7 +3,7 @@
 import json
 
 from adapter import repo_review as review
-from adapter.context_compaction import pack
+from adapter.context_compaction import pack, validate_options
 
 
 def reread(context, index):
@@ -45,9 +45,9 @@ def prepare(messages, counter, strategy, target):
                     )
                     pins.update((*key, line) for line in range(lo, hi + 1))
     packed = pack(rows, pins, counter, target, strategy)
+    if not any(row.get("text", "").strip() for row in packed):
+        raise ValueError("no visible source fits revision budget")
     if packed != rows:
-        if not packed:
-            raise ValueError("no context fits revision budget")
         for message, prefix, suffix in envelopes:
             message["content"] = prefix + "[]" + suffix
         message, prefix, suffix = envelopes[-1]
@@ -68,6 +68,7 @@ def run_review(
     repo, findings, roots, counter, model, *, strategy="evidence", target_tokens=4500
 ):
     """Same injected model interface as repo_review. Never initiate a retry."""
+    validate_options(target_tokens, strategy)
     metrics = {}
 
     class RevisionModel:

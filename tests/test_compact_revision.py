@@ -4,8 +4,9 @@ import tempfile
 import unittest
 
 from adapter.repo_context import RepoContext
-from adapter.repo_review import TokenCounter
-from adapter.repo_review_compact import reread
+from adapter.repo_review import MockModel, TokenCounter
+from adapter.repo_review_compact import reread, run_review
+from scripts.replay_stopped_selection import mock_reply
 from scripts.benchmark_compaction import fixture, execute, score, TARGET, ROOT, PATHS
 
 
@@ -79,11 +80,58 @@ class RevisionTest(unittest.TestCase):
         self.assertIn(hit, rows)
         self.assertEqual(sum(r["end_line"] - r["start_line"] + 1 for r in rows), 92)
 
-    def test_protected_content_rejection_never_sends_revision(self):
-        from adapter.repo_review import MockModel
-        from adapter.repo_review_compact import run_review
-        from scripts.replay_stopped_selection import mock_reply
+    def test_evaluator_checks_base_without_spending_reviewer_calls(self):
+        context = self.context()
+        base = context.commits["base"]
+        (row,) = context._read(base, PATHS[0], 1, 1)
+        indexes = []
+        for line in range(2, 9):
+            (entry,) = context._read(base, PATHS[0], line, line)
+            entry.pop("text")
+            indexes.append(entry)
+        metrics = score(context, [row, *indexes], {(base, PATHS[0], 1)})
+        self.assertEqual(
+            (metrics["retained"], metrics["indexes"], metrics["wrong"]), (1, 7, 0)
+        )
+        self.assertEqual(context.trace, [])
+        with self.assertRaisesRegex(ValueError, "stale"):
+            score(context, [dict(indexes[0], blob="0" * 40)], set())
+        with self.assertRaisesRegex(ValueError, "unrelated"):
+            score(context, [dict(row, commit="0" * 40)], set())
 
+    def test_indexes_alone_cannot_erase_candidates(self):
+        # Only comments after the signatures and candidate ranges. The index fits.
+        operations = [dict(op, start_line=3) for op in self.ops]
+        model = MockModel(
+            [
+                mock_reply(dict(operations=operations, done=True)),
+                mock_reply(dict(findings=[])),
+            ]
+        )
+        result = run_review(self.repo, self.inputs, ["src"], self.counter, model)
+        trace = result["trace"]
+        self.assertTrue(4500 < trace["context_tokens"] <= 6000)
+        self.assertEqual(trace["status"], "fallback")
+        self.assertEqual(result["findings"], self.inputs)
+        self.assertEqual(len(model.requests), 1)
+        self.assertEqual(trace["model_calls"][-1]["status"], "packing_rejected")
+        self.assertEqual(trace["usage_summary"]["calls_without_usage"], 0)
+        self.assertIn("visible", trace["reason"])
+
+    def test_invalid_options_never_call_model(self):
+        for options in (
+            dict(strategy="bad"),
+            dict(target_tokens=0),
+            dict(target_tokens=True),
+        ):
+            model = MockModel([])
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                run_review(
+                    self.repo, self.inputs, ["src"], self.counter, model, **options
+                )
+            self.assertEqual(model.requests, [])
+
+    def test_protected_content_rejection_never_sends_revision(self):
         model = MockModel([mock_reply(dict(operations=self.ops[:1], done=True))])
         result = run_review(
             self.repo, self.inputs, ["src"], self.counter, model, target_tokens=2
