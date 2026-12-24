@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="646" viewBox="0 0 1040 646"><title>retrieval</title>
+<rect x="0" y="0" width="1040" height="646" fill="#F3F6F9"/>
+<rect x="39" y="80" width="963" height="2" fill="#C5CFD8"/>
+<rect x="39" y="76" width="65" height="7" fill="#161C23"/>
+<rect x="40" y="76" width="45" height="6" fill="#CCFA45"/>
+<g transform="translate(40 32) scale(0.86) rotate(0)">
+<path d="M0 10 l18 -9 18 9 -18 9Z" fill="#161C23" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 20 l18 -9 18 9 -18 9Z" fill="none" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 30 l18 -9 18 9 -18 9Z" fill="none" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<text x="91" y="57" fill="#161C23" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="1.2">PR-AGENT   /   01   RETRIEVAL</text>
+<text x="38" y="144" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="43" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="-0.6">同名方法越多，字面搜索越容易超限</text>
+<text x="40" y="190" fill="#4C5B5A" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">120 个合成 Git 仓库  /  每档 30 种结构、60 行目标  /  同为 6,000 token 上限</text>
+<text x="40" y="254" fill="#506073" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">干扰数</text>
+<text x="811" y="254" fill="#506073" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">字面搜索</text>
+<rect x="878" y="222" width="121" height="43" fill="#161C23"/>
+<text x="938" y="252" fill="#CCFA45" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">静态绑定</text>
+<path d="M168.00 269.00L168.00 538.00" stroke="#C5CFD8" stroke-width="1"/>
+<text x="168" y="254" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">0</text>
+<path d="M258.00 269.00L258.00 538.00" stroke="#C5CFD8" stroke-width="1"/>
+<text x="258" y="254" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">10</text>
+<path d="M348.00 269.00L348.00 538.00" stroke="#C5CFD8" stroke-width="1"/>
+<text x="348" y="254" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">20</text>
+<path d="M438.00 269.00L438.00 538.00" stroke="#C5CFD8" stroke-width="1"/>
+<text x="438" y="254" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">30</text>
+<path d="M528.00 269.00L528.00 538.00" stroke="#C5CFD8" stroke-width="1"/>
+<text x="528" y="254" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">40</text>
+<path d="M618.00 269.00L618.00 538.00" stroke="#C5CFD8" stroke-width="1"/>
+<text x="618" y="254" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">50</text>
+<path d="M708.00 269.00L708.00 538.00" stroke="#C5CFD8" stroke-width="1"/>
+<text x="708" y="254" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">60</text>
+<text x="114" y="312" fill="#161C23" font-family="Menlo, sans-serif" font-size="31" font-weight="normal" font-style="normal" text-anchor="end" letter-spacing="0">0</text>
+<path d="M168.00 301.00L708.00 301.00" stroke="#C5CFD8" stroke-width="2"/>
+<path d="M627.00 301.00L690.00 301.00" stroke="#161C23" stroke-width="6"/>
+<rect x="617" y="291" width="20" height="20" fill="#506073"/>
+<circle cx="690.00" cy="301.00" r="13" fill="#CCFA45" stroke="#161C23" stroke-width="4"/>
+<text x="812" y="312" fill="#506073" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">51</text>
+<text x="940" y="312" fill="#161C23" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">58</text>
+<text x="114" y="382" fill="#161C23" font-family="Menlo, sans-serif" font-size="31" font-weight="normal" font-style="normal" text-anchor="end" letter-spacing="0">8</text>
+<path d="M168.00 371.00L708.00 371.00" stroke="#C5CFD8" stroke-width="2"/>
+<path d="M627.00 371.00L690.00 371.00" stroke="#161C23" stroke-width="6"/>
+<rect x="617" y="361" width="20" height="20" fill="#506073"/>
+<circle cx="690.00" cy="371.00" r="13" fill="#CCFA45" stroke="#161C23" stroke-width="4"/>
+<text x="812" y="382" fill="#506073" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">51</text>
+<text x="940" y="382" fill="#161C23" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">58</text>
+<text x="114" y="452" fill="#161C23" font-family="Menlo, sans-serif" font-size="31" font-weight="normal" font-style="normal" text-anchor="end" letter-spacing="0">64</text>
+<path d="M168.00 441.00L708.00 441.00" stroke="#C5CFD8" stroke-width="2"/>
+<path d="M177.00 441.00L690.00 441.00" stroke="#161C23" stroke-width="6"/>
+<rect x="167" y="431" width="20" height="20" fill="#506073"/>
+<circle cx="690.00" cy="441.00" r="13" fill="#CCFA45" stroke="#161C23" stroke-width="4"/>
+<text x="812" y="452" fill="#506073" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">1</text>
+<text x="940" y="452" fill="#161C23" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">58</text>
+<text x="114" y="522" fill="#161C23" font-family="Menlo, sans-serif" font-size="31" font-weight="normal" font-style="normal" text-anchor="end" letter-spacing="0">128</text>
+<path d="M168.00 511.00L708.00 511.00" stroke="#C5CFD8" stroke-width="2"/>
+<path d="M168.00 511.00L690.00 511.00" stroke="#161C23" stroke-width="6"/>
+<rect x="158" y="501" width="20" height="20" fill="#506073"/>
+<circle cx="690.00" cy="511.00" r="13" fill="#CCFA45" stroke="#161C23" stroke-width="4"/>
+<text x="812" y="522" fill="#506073" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">0</text>
+<text x="940" y="522" fill="#161C23" font-family="Arial, sans-serif" font-size="34" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">58</text>
+<path d="M40.00 568.00L1000.00 568.00" stroke="#B4BEB7" stroke-width="1"/>
+<text x="40" y="615" fill="#4C5B5A" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">按路径和行号计分，超限回退记 0 命中。历史固定版共命中 103 与 232 行。</text></svg>

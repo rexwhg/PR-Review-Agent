@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="751" viewBox="0 0 1040 751"><title>case</title>
+<rect x="0" y="0" width="1040" height="751" fill="#F3F6F9"/>
+<rect x="39" y="80" width="963" height="2" fill="#C5CFD8"/>
+<rect x="39" y="76" width="65" height="7" fill="#161C23"/>
+<rect x="40" y="76" width="45" height="6" fill="#CCFA45"/>
+<g transform="translate(40 32) scale(0.86) rotate(0)">
+<path d="M0 10 l18 -9 18 9 -18 9Z" fill="#161C23" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 20 l18 -9 18 9 -18 9Z" fill="none" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 30 l18 -9 18 9 -18 9Z" fill="none" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<text x="91" y="57" fill="#161C23" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="1.2">PR-AGENT   /   03   EVIDENCE</text>
+<text x="38" y="144" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="43" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="-0.6">少一个反证引用，就不能撤掉整条意见</text>
+<text x="40" y="190" fill="#4C5B5A" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">公开合成测试  /  一条意见含两个主张  /  固定脚本回复，只改变一处引用</text>
+<text x="237" y="255" fill="#506073" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">代码事实</text>
+<text x="383" y="255" fill="#506073" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">触发条件</text>
+<text x="529" y="255" fill="#506073" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">潜在影响</text>
+<text x="675" y="255" fill="#506073" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">反证引用</text>
+<text x="910" y="255" fill="#506073" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">整条意见</text>
+<path d="M40.00 278.00L1000.00 278.00" stroke="#C5CFD8" stroke-width="2"/>
+<text x="40" y="332" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">主张一</text>
+<rect x="169" y="299" width="136" height="50" fill="#E0E6EC"/>
+<text x="237" y="332" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="315" y="299" width="136" height="50" fill="#E0E6EC"/>
+<text x="383" y="332" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">推翻</text>
+<rect x="461" y="299" width="136" height="50" fill="#E0E6EC"/>
+<text x="529" y="332" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="607" y="299" width="136" height="50" fill="#161C23"/>
+<text x="675" y="332" fill="#CCFA45" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">已定位</text>
+<text x="40" y="397" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">主张二</text>
+<rect x="169" y="364" width="136" height="50" fill="#E0E6EC"/>
+<text x="237" y="397" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="315" y="364" width="136" height="50" fill="#E0E6EC"/>
+<text x="383" y="397" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">推翻</text>
+<rect x="461" y="364" width="136" height="50" fill="#E0E6EC"/>
+<text x="529" y="397" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="607" y="364" width="136" height="50" fill="#161C23"/>
+<text x="675" y="397" fill="#CCFA45" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">已定位</text>
+<path d="M756 324h12v65h-12 M768 356h32l-10 -8 M800 356l-10 8" fill="none" stroke="#506073" stroke-width="2" stroke-linejoin="round"/>
+<text x="910" y="332" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="27" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">撤回意见</text>
+<text x="910" y="369" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">导出 0 条</text>
+<text x="910" y="404" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">rejected</text>
+<path d="M40.00 469.00L1000.00 469.00" stroke="#C5CFD8" stroke-width="2"/>
+<text x="40" y="523" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">主张一</text>
+<rect x="169" y="490" width="136" height="50" fill="#E0E6EC"/>
+<text x="237" y="523" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="315" y="490" width="136" height="50" fill="#E0E6EC"/>
+<text x="383" y="523" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">推翻</text>
+<rect x="461" y="490" width="136" height="50" fill="#E0E6EC"/>
+<text x="529" y="523" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="607" y="490" width="136" height="50" fill="#161C23"/>
+<text x="675" y="523" fill="#CCFA45" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">已定位</text>
+<text x="40" y="588" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">主张二</text>
+<rect x="169" y="555" width="136" height="50" fill="#E0E6EC"/>
+<text x="237" y="588" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="315" y="555" width="136" height="50" fill="#E0E6EC"/>
+<text x="383" y="588" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">推翻</text>
+<rect x="461" y="555" width="136" height="50" fill="#E0E6EC"/>
+<text x="529" y="588" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">支持</text>
+<rect x="607" y="555" width="136" height="50" fill="#FFF3DE" stroke="#8B4A03" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="675" y="588" fill="#8B4A03" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">缺引用</text>
+<path d="M756 515h12v65h-12 M768 547h32l-10 -8 M800 547l-10 8" fill="none" stroke="#506073" stroke-width="2" stroke-linejoin="round"/>
+<text x="910" y="523" fill="#8B4A03" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="27" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">保留待核</text>
+<text x="910" y="560" fill="#161C23" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">导出 1 条</text>
+<text x="910" y="595" fill="#506073" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">uncertain</text>
+<path d="M40.00 673.00L1000.00 673.00" stroke="#B4BEB7" stroke-width="1"/>
+<text x="40" y="720" fill="#4C5B5A" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">只移除主张二的反证引用。两项触发条件虽然都被推翻，缺少可定位反证仍须保留。</text></svg>

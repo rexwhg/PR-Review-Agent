@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>mark</title>
+<rect x="0" y="0" width="256" height="256" fill="#111515"/>
+<g transform="translate(38 35) scale(5) rotate(0)">
+<path d="M0 10 l18 -9 18 9 -18 9Z" fill="#CCFA45" stroke="#CCFA45" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 20 l18 -9 18 9 -18 9Z" fill="none" stroke="#CCFA45" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 30 l18 -9 18 9 -18 9Z" fill="none" stroke="#CCFA45" stroke-width="3" stroke-linejoin="round"/>
+</g></svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="586" viewBox="0 0 1040 586"><title>cost</title>
+<rect x="0" y="0" width="1040" height="586" fill="#F3F6F9"/>
+<rect x="39" y="80" width="963" height="2" fill="#C5CFD8"/>
+<rect x="39" y="76" width="65" height="7" fill="#161C23"/>
+<rect x="40" y="76" width="45" height="6" fill="#CCFA45"/>
+<g transform="translate(40 32) scale(0.86) rotate(0)">
+<path d="M0 10 l18 -9 18 9 -18 9Z" fill="#161C23" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 20 l18 -9 18 9 -18 9Z" fill="none" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 30 l18 -9 18 9 -18 9Z" fill="none" stroke="#161C23" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<text x="91" y="57" fill="#161C23" font-family="Menlo, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="1.2">PR-AGENT   /   02   CLASSIFIER</text>
+<text x="38" y="144" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="43" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="-0.6">多用 41,515 个 token，判定没有改变</text>
+<text x="40" y="190" fill="#4C5B5A" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">开发集 14 条记录、12 种文本、6 组问题  /  两种策略共享初判，4 条升级复核</text>
+<text x="40" y="274" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="27" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">局部证据</text>
+<text x="40" y="308" fill="#506073" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">14 次请求</text>
+<rect x="215" y="254" width="570" height="46" fill="#DEE5EB"/>
+<rect x="215" y="254" width="366.06716880967974" height="46" fill="#161C23"/>
+<text x="995" y="289" fill="#161C23" font-family="Arial, sans-serif" font-size="35" font-weight="bold" font-style="normal" text-anchor="end" letter-spacing="0">74,521</text>
+<text x="40" y="385" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="27" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">级联复核</text>
+<text x="40" y="419" fill="#506073" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">25 次请求</text>
+<rect x="215" y="365" width="570" height="46" fill="#DEE5EB"/>
+<rect x="215" y="365" width="366.06716880967974" height="46" fill="#161C23"/>
+<rect x="581.0671688096797" y="365" width="180.18692474749216" height="46" fill="#CCFA45"/>
+<rect x="761.2540935571719" y="365" width="23.745906442828087" height="46" fill="#C47F29"/>
+<text x="673" y="396" fill="#161C23" font-family="Arial, sans-serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" letter-spacing="0">+36,681</text>
+<text x="995" y="400" fill="#161C23" font-family="Arial, sans-serif" font-size="35" font-weight="bold" font-style="normal" text-anchor="end" letter-spacing="0">116,036</text>
+<rect x="215" y="457" width="21" height="21" fill="#161C23"/>
+<rect x="217" y="459" width="17" height="17" fill="#161C23"/>
+<text x="247" y="475" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">共享初判 74,521</text>
+<rect x="495" y="457" width="21" height="21" fill="#161C23"/>
+<rect x="497" y="459" width="17" height="17" fill="#CCFA45"/>
+<text x="527" y="475" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">升级复核 36,681</text>
+<rect x="780" y="457" width="21" height="21" fill="#161C23"/>
+<rect x="782" y="459" width="17" height="17" fill="#C47F29"/>
+<text x="812" y="475" fill="#161C23" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">补测 4,834</text>
+<path d="M40.00 508.00L1000.00 508.00" stroke="#B4BEB7" stroke-width="1"/>
+<text x="40" y="555" fill="#4C5B5A" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">原批仅 13 对可比。补测后 14 对一致，含弃判。用量按已返回的 token 计算。</text></svg>

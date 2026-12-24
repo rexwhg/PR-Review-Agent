@@ -1,42 +1,55 @@
-# PR Review Agent
+<picture>
+  <source media="(max-width: 650px)" srcset="docs/visual/hero-small.png">
+  <img src="docs/visual/hero.png" alt="PR-Agent × ReviewBench · 仓库级源码检索与审查意见核验" width="100%">
+</picture>
 
-[![CI](https://github.com/rexwhg/pr-review-agent/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/rexwhg/pr-review-agent/actions/workflows/ci.yml)
+我为开源 **PR-Agent** 增加了仓库级检索和反证核验。系统沿导入关系追到定义，把每条引用固定到 Git 版本、文件与行号。只有反证推翻全部主张，才撤回整条意见。
 
-Evidence-driven pull request code review orchestration with bounded repository context retrieval, deterministic Git-object citation checks, and conservative claim-level verification.
+[离线运行](#离线运行) · [核验案例](#一条意见两个主张) · [实验范围](docs/evaluation.md) · [源码](docs/guide.md)
 
-## Architecture
+## 同名方法，调用了哪一个？
 
-```mermaid
-flowchart LR
-    A["Fixed Git Base/Head & Unique merge-base"] --> B["Diff Coordinate Mapping (old/new/rename)"]
-    B --> C["Bounded Repo Context (<=2 rounds, <=6 ops, <=6k tokens)"]
-    C --> D["Candidate Findings Revision"]
-    D --> E["4D Evidence Contract (fact / trigger / impact / counterevidence)"]
-    E --> F["Deterministic Rule Export (keep verified & uncertain, drop refuted)"]
-```
+120 个合成 Python 仓库，同为 6,000 token 上限。历史固定版中，字面搜索命中 103/240 行，静态绑定命中 232/240 行，**目标行命中率从 42.9% 提高到 96.7%**。修复动态属性解析后，同集命中 240/240 行。
 
-## Core Engineering Highlights
+<picture>
+  <source media="(max-width: 650px)" srcset="docs/visual/retrieval-small.png">
+  <img src="docs/visual/retrieval.png" alt="历史合成实验。干扰数 0、8、64、128 时，字面搜索各命中 51、51、1、0 行，静态绑定均命中 58 行，每档 60 行。" width="100%">
+</picture>
 
-- **Exact Git-Object Grounding (`adapter/repo_context.py`, `adapter/diff_locations.py`)**: Computes a strict unique `merge-base -> head` diff baseline (rejecting ambiguous multi-merge-base histories), maps `old_line` / `new_line` / rename pairs explicitly, and reads source slices directly from Git blobs (`git ls-tree` / `git cat-file`) with hooks, LFS smudge, symlinks, and binaries disabled.
-- **Bounded Context Retrieval (`adapter/repo_review.py`)**: Enforces hard budgets (at most 2 selection rounds + 1 revision round, 6 tool operations, 200 lines per read, 24 KB bytes, and 6,000 local tokenizer tokens) with automatic rollback and safe fallback on budget overflow or invalid citations.
-- **Conservative Evidence Verifier (`adapter/evidence_contract_v2.py`, `adapter/evidence_v2_pilot.py`, `adapter/evidence_verify.py`)**: Compresses Git citations to per-candidate local IDs (`r0`, `r1`, ...) to prevent hash hallucination, evaluates `fact`, `trigger`, `impact`, and `counterevidence`, and computes final `verified` / `uncertain` / `rejected` states deterministically in code—retaining `uncertain` findings unless explicit source counterevidence refutes the claim.
+图中两组误选从 364 行降至 0 行。这里测的是源码能否进入审查上下文，[不同版本分开计分](docs/evaluation.md)。公开仓提供跨文件检索与核验测试，未打包历史 Python 专项基准。
 
-## Quickstart & Offline Verification
+## 从补充上下文到撤回意见
 
-Requires Python 3.10+ and Git. Offline regression tests generate temporary synthetic Git repositories and use scripted model responses (zero network or API calls required):
+<picture>
+  <source media="(max-width: 650px)" srcset="docs/visual/architecture-small.png">
+  <img src="docs/visual/architecture.png" alt="从 Git 变更定位到有预算的源码检索、候选修订和四维证据核验。无效引用或超限触发回退。" width="100%">
+</picture>
+
+[读取 Git 对象](adapter/repo_context.py) 固定证据版本，[映射改动行](adapter/diff_locations.py) 处理旧行、新行和重命名。[核验器](adapter/evidence_contract_v2.py) 检查引用是否来自已提供的源码片段，并用确定性规则合并各项判定。
+
+## 一条意见，两个主张
+
+[这条合成测试](tests/test_evidence_contract_v2.py) 里，两个主张的触发条件都被源码推翻。只移除第二个主张的反证引用，其他字段不变。整条意见从 `rejected` 变成 `uncertain`，留给人复核。
+
+<picture>
+  <source media="(max-width: 650px)" srcset="docs/visual/case-small.png">
+  <img src="docs/visual/case.png" alt="两处反证引用都在时，导出 0 条意见。缺少第二处引用时，保留 1 条待核意见。" width="100%">
+</picture>
+
+另一个问题是多查一次值不值得。14 条开发记录里，级联复核比局部分类多用 41,515 个已报告 token。补测后，两组判定一致，含弃判。[查看用量与样本重复情况](docs/evaluation.md#分类器用量)
+
+## 离线运行
+
+在仓库根目录执行。需要 Python 3.10+、Git 和 POSIX shell，首次安装依赖后，无需 API Key 或 GPU。
 
 ```bash
-python3 -m pip install -r requirements-offline.txt
-python3 -B -m unittest discover -s tests -p 'test_*.py' -q
+python3 -m pip install \
+  -r requirements-offline.txt
+sh docs/demo.sh
 ```
 
-To configure an OpenAI-compatible HTTPS endpoint for live runs, copy `.env.example` and supply `PR_REVIEW_ENDPOINT`, `PR_REVIEW_MODEL`, and `OPENAI_API_KEY` via environment variables.
+预期为 `Ran 2 tests` 和 `OK`。第一项从临时 Git 仓库取回三个 TypeScript 文件，第二项重放上面的判定变化。两项使用脚本回复。
 
-## Scope & Upstream References
+[完整回归与配置](docs/guide.md) · [上游 PR-Agent](https://github.com/The-PR-Agent/pr-agent) · [ReviewBench](https://github.com/review-bench/ReviewBench) · [分词器许可](configs/tokenizer-v41/LICENSE)
 
-- **Included**: Core context retrieval, Git coordinate mapping, evidence verification contracts, tokenizer provenance, and offline synthetic test suite (104 unit tests).
-- **Excluded from Public Snapshot**: Internal container/gateway deployment wrappers, live run logs, third-party benchmark datasets, and upstream repositories.
-- **Upstream References**:
-  - [PR-Agent](https://github.com/The-PR-Agent/pr-agent) (pinned commit `10f6429f22c2fafb54d54600085e299efbc8190e`)
-  - [ReviewBench](https://github.com/review-bench/ReviewBench) (pinned commit `228f2a8d662c9c1c12d25757e23c52c9a6170d5a`)
-  - Tokenizer license and provenance: `configs/tokenizer-v41/LICENSE` and `configs/tokenizer-v41/provenance.json`.
+[![CI](https://github.com/rexwhg/pr-review-agent/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/rexwhg/pr-review-agent/actions/workflows/ci.yml)

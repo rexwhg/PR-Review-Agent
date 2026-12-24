@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="604" viewBox="0 0 1040 604"><title>architecture</title>
+<rect x="0" y="0" width="1040" height="604" fill="#111515"/>
+<text x="40" y="58" fill="#F6F6EF" font-family="Arial, sans-serif" font-size="26" font-weight="bold" font-style="normal" text-anchor="start" letter-spacing="0">PR-Agent   /   ReviewBench</text>
+<text x="998" y="57" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="25" font-weight="normal" font-style="normal" text-anchor="end" letter-spacing="0">源码证据如何进入审查意见</text>
+<path d="M40.00 83.00L1000.00 83.00" stroke="#637571" stroke-width="1"/>
+<text x="117" y="154" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="29" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">定位变更</text>
+<text x="117" y="193" fill="#AEBDB9" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">基线与行号</text>
+<path d="M180.00 275.00L310.00 275.00" stroke="#CCFA45" stroke-width="3"/>
+<path d="M310.00 268.00L322.00 275.00L310.00 282.00Z" fill="#CCFA45" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<g transform="translate(117 275) scale(1) rotate(0)">
+<path d="M-22.00 -24.00L39.00 -24.00" stroke="#F6F6EF" stroke-width="5"/>
+<path d="M-47.00 -24.00L-33.00 -24.00" stroke="#F6F6EF" stroke-width="3"/>
+<path d="M-22.00 0.00L39.00 0.00" stroke="#CCFA45" stroke-width="5"/>
+<path d="M-47.00 0.00L-33.00 0.00" stroke="#CCFA45" stroke-width="3"/>
+<path d="M-40.00 -7.00L-40.00 7.00" stroke="#CCFA45" stroke-width="3"/>
+<path d="M-22.00 24.00L39.00 24.00" stroke="#F6F6EF" stroke-width="5"/>
+<path d="M-47.00 24.00L-33.00 24.00" stroke="#F6F6EF" stroke-width="3"/>
+</g>
+<text x="379" y="154" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="29" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">仓库检索</text>
+<text x="379" y="193" fill="#AEBDB9" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">读取 Git 对象</text>
+<path d="M442.00 275.00L572.00 275.00" stroke="#CCFA45" stroke-width="3"/>
+<path d="M572.00 268.00L584.00 275.00L572.00 282.00Z" fill="#CCFA45" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<g transform="translate(379 275) scale(1) rotate(0)">
+<path d="M-49.00 20.00L0.00 -2.00L49.00 20.00L0.00 42.00Z" fill="#111515" stroke="#CCFA45" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M-49.00 0.00L0.00 -22.00L49.00 0.00L0.00 22.00Z" fill="#CCFA45" stroke="#CCFA45" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M-49.00 -20.00L0.00 -42.00L49.00 -20.00L0.00 2.00Z" fill="#111515" stroke="#CCFA45" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<text x="652" y="154" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="29" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">修订候选</text>
+<text x="652" y="193" fill="#AEBDB9" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">核对引用</text>
+<path d="M715.00 275.00L845.00 275.00" stroke="#CCFA45" stroke-width="3"/>
+<path d="M845.00 268.00L857.00 275.00L845.00 282.00Z" fill="#CCFA45" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<g transform="translate(652 275) scale(1) rotate(0)">
+<path d="M-31.00 -26.00L0.00 0.00" stroke="#F6F6EF" stroke-width="2"/>
+<path d="M-31.00 26.00L0.00 0.00" stroke="#F6F6EF" stroke-width="2"/>
+<path d="M32.00 0.00L0.00 0.00" stroke="#F6F6EF" stroke-width="2"/>
+<circle cx="-31.00" cy="-26.00" r="9" fill="#111515" stroke="#CCFA45" stroke-width="3"/>
+<circle cx="-31.00" cy="26.00" r="9" fill="#111515" stroke="#CCFA45" stroke-width="3"/>
+<circle cx="32.00" cy="0.00" r="9" fill="#111515" stroke="#CCFA45" stroke-width="3"/>
+<circle cx="0.00" cy="0.00" r="9" fill="#CCFA45" stroke="#CCFA45" stroke-width="3"/>
+</g>
+<text x="916" y="154" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="29" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">导出意见</text>
+<text x="916" y="193" fill="#AEBDB9" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">保留不确定项</text>
+<g transform="translate(916 275) scale(1) rotate(0)">
+<path d="M-15 -37H-38V37H-15 M15 -37H38V37H15 M-20 -2L-4 14L25 -16" fill="none" stroke="#CCFA45" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<path d="M379 331 V387 H117 V333" fill="none" stroke="#AEBDB9" stroke-width="2" stroke-linejoin="round"/>
+<path d="M109 344L117 332L125 344" fill="none" stroke="#AEBDB9" stroke-width="2" stroke-linejoin="round"/>
+<text x="248" y="428" fill="#AEBDB9" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">超限或引用无效，回退</text>
+<path d="M784.00 297.00L784.00 345.00" stroke="#CCFA45" stroke-width="2"/>
+<circle cx="784.00" cy="275.00" r="8" fill="#CCFA45" stroke="none" stroke-width="1"/>
+<text x="784" y="377" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="22" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">逐项核验</text>
+<text x="784" y="427" fill="#CCFA45" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0">事实 · 触发 · 影响 · 反证</text>
+<text x="40" y="550" fill="#AEBDB9" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">检索上限</text>
+<text x="185" y="550" fill="#F6F6EF" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="24" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">2 轮选择    /    6 次操作    /    6,000 token</text>
+<path d="M40.00 493.00L1000.00 493.00" stroke="#66877B" stroke-width="1"/></svg>

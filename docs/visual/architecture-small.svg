@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="548" viewBox="0 0 560 548"><title>architecture-small</title>
+<rect x="0" y="0" width="560" height="548" fill="#111515"/>
+<text x="28" y="57" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="31" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">代码审查的证据链</text>
+<path d="M29.00 86.00L530.00 86.00" stroke="#6F8A7D" stroke-width="1"/>
+<path d="M46.00 139.00L46.00 475.00" stroke="#CCFA45" stroke-width="3"/>
+<circle cx="46.00" cy="140.00" r="11" fill="#CCFA45" stroke="none" stroke-width="1"/>
+<text x="78" y="148" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="25" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">定位变更</text>
+<text x="211" y="148" fill="#F6F6EF" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">固定 Git 基线，映射新旧行号</text>
+<circle cx="46.00" cy="224.00" r="11" fill="#CCFA45" stroke="none" stroke-width="1"/>
+<text x="78" y="232" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="25" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">检索源码</text>
+<text x="211" y="232" fill="#F6F6EF" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">超出 6,000 token 时回退</text>
+<circle cx="46.00" cy="308.00" r="11" fill="#CCFA45" stroke="none" stroke-width="1"/>
+<text x="78" y="316" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="25" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">修订意见</text>
+<text x="211" y="316" fill="#F6F6EF" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">核对文件、行号和引用</text>
+<circle cx="46.00" cy="392.00" r="11" fill="#CCFA45" stroke="none" stroke-width="1"/>
+<text x="78" y="400" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="25" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">逐项核验</text>
+<text x="211" y="400" fill="#CCFA45" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">事实、触发、影响和反证</text>
+<circle cx="46.00" cy="476.00" r="11" fill="#CCFA45" stroke="none" stroke-width="1"/>
+<text x="78" y="484" fill="#F6F6EF" font-family="PingFang SC Heavy, PingFang SC, sans-serif" font-size="25" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">导出结果</text>
+<text x="211" y="484" fill="#F6F6EF" font-family="PingFang SC Regular, PingFang SC, sans-serif" font-size="21" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0">保留证据不足的意见</text></svg>
