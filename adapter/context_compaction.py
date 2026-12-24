@@ -1,6 +1,7 @@
 """Pack trusted RepoContext read/search records into a token budget without calling a model."""
 
 import itertools
+import keyword
 import re
 import tokenize
 
@@ -9,6 +10,18 @@ from adapter.repo_review import MAX_CONTEXT_TOKENS, compact
 
 IDENTITY = ("commit", "blob", "path")
 SIGNATURE = re.compile(r"\s*(?:async\s+def|def|class)\b")
+BRACKETS = {")": "(", "]": "[", "}": "{"}
+
+
+def _expects_string(token):
+    """Tell an f-string opening from a cut docstring whose last word is a bare f."""
+    if token is None:
+        return False
+    if token.type == tokenize.OP:
+        return token.string not in (")", "]", "}", ".")
+    return keyword.iskeyword(token.string) or (
+        tokenize.tok_name[token.type] in ("STRING", "FSTRING_END")
+    )
 
 
 def _string_lines(lines):
@@ -19,10 +32,33 @@ def _string_lines(lines):
             continue
         numbers = itertools.takewhile(lines.__contains__, itertools.count(first))
         source = (lines[n] + "\n" for n in numbers)
+        # Start rows of unclosed f-strings and the brackets of their interpolations. The
+        # tokenizer closes an f-string even when these brackets do not match.
+        opened, previous = [], None
         try:
             for token in tokenize.generate_tokens(lambda: next(source, "")):
-                if token.type == tokenize.STRING:
-                    inside.update(range(first + token.start[0], first + token.end[0]))
+                kind = tokenize.tok_name[token.type]
+                if kind == "ERRORTOKEN":
+                    break
+                if kind == "FSTRING_START":
+                    if first > 1 and not opened and not _expects_string(previous):
+                        break
+                    opened.append(token.start[0])
+                elif kind in ("STRING", "FSTRING_END"):
+                    start = token.start[0] if kind == "STRING" else opened.pop()
+                    if start in BRACKETS.values():
+                        break
+                    # Strings nested in an f-string count only once the outermost one closes.
+                    if not opened:
+                        inside.update(range(first + start, first + token.end[0]))
+                elif opened and kind == "OP":
+                    if token.string in BRACKETS.values():
+                        opened.append(token.string)
+                    elif token.string in BRACKETS:
+                        if opened.pop() != BRACKETS[token.string]:
+                            break
+                if kind not in ("NL", "COMMENT"):
+                    previous = token
         except (tokenize.TokenError, IndentationError):
             # A partial excerpt may start or stop inside another statement.
             continue
@@ -32,8 +68,8 @@ def _string_lines(lines):
 def _signature(lines, start):
     """Return the line range from def/class to its closing colon; decorators and body excluded.
 
-    A signature cut off by the available lines keeps its visible part. Matching is lexical, so
-    signature-like lines inside a string are conservatively kept too.
+    Keep the visible part on truncation or lexer failure. The caller excludes
+    known string interiors before considering possible signatures.
     """
     numbers = list(itertools.takewhile(lines.__contains__, itertools.count(start)))
     source = (lines[number] + "\n" for number in numbers)
@@ -47,7 +83,7 @@ def _signature(lines, start):
             if token.string == ":" and depth == 0:
                 return range(start, start + token.end[0])
             depth += (token.string in "([{") - (token.string in ")]}")
-    except tokenize.TokenError:
+    except (tokenize.TokenError, IndentationError):
         return numbers
     return ()
 

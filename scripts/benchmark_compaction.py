@@ -45,6 +45,8 @@ def execute(repo, inputs, operations, counter, **kwargs):
     model = repo_review.MockModel(replies)
     runner = repo_review_compact.run_review if kwargs else repo_review.run_review
     result = runner(repo, inputs, ["src"], counter, model, **kwargs)
+    if result["trace"]["status"] == "fallback" and result["findings"] != inputs:
+        raise ValueError("fallback changed candidates")
     return result["trace"], model.requests
 
 

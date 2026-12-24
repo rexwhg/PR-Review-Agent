@@ -160,6 +160,100 @@ class ContextCompactionTest(unittest.TestCase):
             [(1, 3, False), (4, 4, True), (5, 24, False)],
         )
 
+    def test_pseudo_definition_in_closed_fstring_is_folded(self):
+        bodies = {
+            "function": ["def fake(x"],
+            "class": ["class fake(x"],
+            "interpolation": ["{value!r:>{width}}", "def fake(x", "{other}"],
+            "escaped braces": ["{value}{{", "def fake(x"],
+            "nested": ["{f'''", "def inner(x", "{value}", "'''}", "def fake(x"],
+            "nested plain": ["{'''", "def inner(x", "'''}", "class fake(x"],
+        }
+        for name, body in bodies.items():
+            for prefix in ("f", "rF"):
+                with self.subTest(name, prefix=prefix):
+                    lines = [f'x = {prefix}"""', *body, '"""']
+                    lines += ["def real():", "    pass"]
+                    real = 100 + len(lines) - 2
+                    output = self.folded([record(lines + filler(20), start=100)])
+                    self.assertEqual(
+                        spans(output),
+                        [
+                            (100, real - 1, False),
+                            (real, real, True),
+                            (real + 1, real + 21, False),
+                        ],
+                    )
+                    self.assertEqual(output[1]["text"], "def real():")
+
+    def test_fstring_keeps_adjacent_signatures_and_pins(self):
+        lines = [
+            "def before(",
+            '    x=f"{1:>3}",',
+            "):",
+            '    return f"""',
+            "def fake(x",
+            "class Fake(x",
+            '"""',
+            "class After:",
+            *filler(20),
+        ]
+        output = self.folded([record(lines)], {pin(5)})
+        self.assertEqual(
+            [
+                (r["start_line"], r["end_line"], r["text"])
+                for r in output
+                if "text" in r
+            ],
+            [
+                (1, 3, "\n".join(lines[:3])),
+                (5, 5, "def fake(x"),
+                (8, 8, "class After:"),
+            ],
+        )
+
+    def test_unconfirmed_fstring_never_hides_definitions(self):
+        cases = {
+            "unclosed": ['x = f"""', "def real():", *filler(20)],
+            "unclosed outer": [
+                "x = f\"\"\"{f'''",
+                "def real():",
+                "'''}",
+                *filler(20),
+            ],
+            "opening not visible": ["text", "def real():", '"""', *filler(20)],
+            "bad interpolation": ['x = f"""{(]}', "def real():", '"""', *filler(20)],
+            "open interpolation": ['x = f"""{', "def real():", '"""', *filler(20)],
+            "earlier error": ["x = )", "def real():", 'y = f"""', '"""', *filler(20)],
+            "bad dedent": ["    if x:", "        y", "  z", "def real():", *filler(20)],
+        }
+        for name, lines in cases.items():
+            with self.subTest(name):
+                line = lines.index("def real():") + 1
+                kept = [span for span in spans(self.folded([record(lines)])) if span[2]]
+                self.assertEqual(kept, [(line, line, True)])
+
+    def test_docstring_tail_is_not_an_fstring_opening(self):
+        for tail in ('    text f"""', '    see (x) f"""', '    end. f"""', 'f"""'):
+            with self.subTest(tail):
+                lines = [tail, "def real():", '    """Doc."""', *filler(20)]
+                output = self.folded([record(lines, start=50)])
+                self.assertEqual(
+                    spans(output), [(50, 50, False), (51, 51, True), (52, 72, False)]
+                )
+
+    def test_fstring_split_by_gap_is_not_confirmed(self):
+        opening = record(['x = f"""', "def first():"])
+        closing = ['"""', "def real():", *filler(20)]
+        self.assertEqual(
+            spans(self.folded([opening, record(closing, start=4)])),
+            [(1, 1, False), (2, 2, True), (4, 4, False), (5, 5, True), (6, 25, False)],
+        )
+        self.assertEqual(
+            spans(self.folded([opening, record(closing, start=3)])),
+            [(1, 3, False), (4, 4, True), (5, 24, False)],
+        )
+
     def test_overlaps_are_removed_in_input_order(self):
         lines = filler(40)
         records = [
