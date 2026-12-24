@@ -1,0 +1,173 @@
+"""Offline paired revision requests, scored against fixed Git objects."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+
+from adapter import repo_review, repo_review_compact
+from adapter.repo_context import RepoContext
+from scripts.benchmark_python_bindings import TEST, checkout
+from scripts.replay_stopped_selection import ROOT, mock_reply
+
+TARGET = 2400
+PATHS = [f"src/library/m{i}.py" for i in range(5)]
+
+
+def fixture(repo):
+    files = {TEST: "from library.m0 import apply\napply(42)\n"}
+    operations = []
+    for i, path in enumerate(PATHS):
+        files[path] = (
+            f"def apply(value: int) -> int:\n    return value + {i}\n"
+            + "".join(
+                f"# repeated diagnostic {i} sample {n} unused\n" for n in range(90)
+            )
+        )
+        operations.append(
+            dict(tool="read", revision="head", path=path, start_line=1, end_line=92)
+        )
+    inputs = checkout(repo, files)
+    inputs["findings"] = [
+        dict(file=p, start_line=2, end_line=2, message="Check return value")
+        for p in PATHS
+    ]
+    return inputs, operations
+
+
+def execute(repo, inputs, operations, counter, **kwargs):
+    replies = [
+        mock_reply(dict(operations=operations[:2], done=False)),
+        mock_reply(dict(operations=operations[2:], done=True)),
+        mock_reply(dict(findings=[])),
+    ]
+    model = repo_review.MockModel(replies)
+    runner = repo_review_compact.run_review if kwargs else repo_review.run_review
+    result = runner(repo, inputs, ["src"], counter, model, **kwargs)
+    return result["trace"], model.requests
+
+
+def score(context, rows, expected):
+    retained = set()
+    visible = wrong = indexed = 0
+    for row in rows:
+        if "text" not in row:
+            indexed += 1
+            repo_review_compact.reread(context, row)
+            continue
+        # Evaluation only. Compare every displayed line, not the packer's pin count.
+        first, last = row["start_line"], row["end_line"]
+        (source,) = context._read(context.commits["head"], row["path"], first, last)
+        lines = row["text"].split("\n")
+        if len(lines) != last - first + 1:
+            raise ValueError("line count drift")
+        for offset, text in enumerate(lines):
+            visible += 1
+            key = (row["path"], first + offset)
+            if (
+                any(row[k] != source[k] for k in ("commit", "blob", "line_count"))
+                or text != source["text"].split("\n")[offset]
+            ):
+                wrong += 1
+            elif key in expected:
+                retained.add(key)
+    return dict(
+        retained=len(retained),
+        expected=len(expected),
+        wrong=wrong,
+        visible=visible,
+        indexes=indexed,
+    )
+
+
+def benchmark(*, inject_regression=False):
+    counter = repo_review.TokenCounter(ROOT / "configs/tokenizer-v41/tokenizer.json")
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp)
+        inputs, ops = fixture(repo)
+        pr = inputs["pr"]
+        baseline, requests = execute(repo, inputs, ops, counter)
+        if baseline["status"] != "ok" or len(requests) != 3:
+            raise ValueError(baseline["reason"])
+        result = dict(
+            head=pr["head"],
+            target=TARGET,
+            operations=len(ops),
+            raw_prompt=counter.count(repo_review.compact(requests[-1])),
+            raw_context=baseline["context_tokens"],
+        )
+        expected = {(path, n) for path in PATHS for n in (1, 2)}
+        for strategy in ("truncate", "window", "evidence"):
+            trace, delivered = execute(
+                repo, inputs, ops, counter, strategy=strategy, target_tokens=TARGET
+            )
+            if trace["status"] != "ok" or len(delivered) != 3:
+                raise ValueError(trace["reason"])
+            messages = delivered[-1]["messages"]
+            original = requests[-1]["messages"]
+            if (
+                delivered[:2] != requests[:2]
+                or trace["tools"] != baseline["tools"]
+                or messages[:3] != original[:3]
+                or messages[4] != original[4]
+                or messages[-1] != original[-1]
+                or trace["model_calls"][-1]["request"] != delivered[-1]
+            ):
+                raise ValueError("paired inputs or request trace changed")
+            rows = json.loads(messages[-2]["content"].rsplit("\n", 1)[1])
+            context = RepoContext(repo, pr["base"], pr["head"], ["src"])
+            if inject_regression and strategy == "evidence":
+                # Corrupt the delivered source before independent Git verification.
+                rows[0]["text"] += " shifted"
+            metrics = score(context, rows, expected)
+            payload = repo_review.compact(delivered[-1])
+            result[strategy] = dict(
+                **metrics,
+                prompt=counter.count(payload),
+                context=counter.count(repo_review.compact(rows)),
+                sha256=hashlib.sha256(payload.encode()).hexdigest(),
+            )
+        trace, delivered = execute(
+            repo, inputs, ops, counter, strategy="evidence", target_tokens=1
+        )
+        result["rejected"] = (
+            trace["status"] == "fallback"
+            and "rejected" in trace["compaction"]
+            and delivered == requests[:2]
+        )
+        return result
+
+
+def check(result):
+    for name in ("truncate", "window", "evidence"):
+        row = result[name]
+        if (
+            row["expected"] != 10
+            or row["wrong"]
+            or not row["visible"]
+            or row["context"] > TARGET
+            or row["prompt"] > 24000
+        ):
+            raise ValueError("invalid revision metrics: " + name)
+    row = result["evidence"]
+    if not (
+        row["retained"] == 10
+        and row["indexes"] == 5
+        and result["rejected"]
+        and result["operations"] == 5
+        and TARGET < result["raw_context"] <= 6000
+        and row["prompt"] < result["raw_prompt"]
+    ):
+        raise ValueError("evidence retention, budget or rejection regression")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = benchmark()
+    with args.output.open("x") as output:
+        json.dump(result, output, indent=2)
+    print(json.dumps(result, indent=2))
+    check(result)
