@@ -11,7 +11,7 @@ python3 -m pip install -r requirements-offline.txt
 python3 -B -m unittest discover -s tests -p 'test_*.py' -q
 ```
 
-基线快照共 104 项测试。测试只在临时目录构造 Git 历史并读取脚本回复，不评论真实 PR。首次安装依赖需要能访问包源。
+当前公开版共 130 项离线测试。测试只在临时目录构造 Git 历史并读取脚本回复，不评论真实 PR。首次安装依赖需要能访问包源。
 
 ## 一条证据如何被定位
 
@@ -19,6 +19,30 @@ python3 -B -m unittest discover -s tests -p 'test_*.py' -q
 2. [上下文选择](../adapter/repo_review.py) 最多两轮选择、一次修订，共六次工具操作。单次读取最多 200 行，上下文限制为 24,000 字节和 6,000 个本地 tokenizer token。超限或引用无效时回退，轨迹保留失败原因。
 3. [跨文件样例](../tests/test_repo_review_imports.py) 从 `consumer.ts` 的 `call({visible:false})` 出发，找到 `defs.ts` 中的函数和 `types/state.ts` 中的类型声明。断言检索结果恰好覆盖这三份文件，且引用带有提交和 blob 标识。这里测的是证据到达，不评估模型推理。
 4. [四维契约](../adapter/evidence_contract_v2.py) 对每个主张检查代码事实、触发条件、潜在影响和反证。前三项获支持且有据排除反证，才标为 `verified`。前三项有一项被推翻且有定位反证，才标为 `rejected`。主张间结论不一致、维度未知或引用无效都保留为 `uncertain`。[局部引用 ID](../adapter/evidence_v2_pilot.py) 限制每个候选能引用的材料。
+
+## 复现证据压缩
+
+[可选修订入口](../adapter/repo_review_compact.py) 只在最后一次修订前整理已取回的源码。前两轮选择和工具记录保持原样。[压缩器](../adapter/context_compaction.py) 优先保留候选行和签名，为省略的内容保留可按版本回读的索引。如果只剩索引而没有可见源码，审查器保留原候选，不把空证据交给模型删除意见。
+
+在仓库根目录运行。每次使用新的输出目录，脚本不会覆盖已有记录。
+
+```bash
+out=$(mktemp -d)
+python3 -B -m scripts.benchmark_compaction "$out/single.json"
+python3 -B -m scripts.benchmark_compaction_matrix "$out/matrix.json"
+```
+
+[五文件样例](../scripts/benchmark_compaction.py) 里，每个文件的函数签名和返回语句各算一行目标。按证据压缩后，源码上下文从 4,987 降到 856 token，10 行目标全部可见。2,400 token 的限制仅针对源码上下文。
+
+[配对回放](../scripts/benchmark_compaction_matrix.py) 覆盖 18 组输入与预算组合。表中间两列只统计三种策略都能生成修订请求的 11 组。最后一列把拒绝组也计入分母。
+
+| 策略 | 拒绝组数 | 共同完成组的目标行保留数 | 完整请求 token 变化中位数 | 全部组的目标行保留数 |
+| --- | --- | --- | --- | --- |
+| 保留开头记录 | 6/18 | 284/304 | −660 | 342/576 |
+| 保留末尾记录 | 6/18 | 276/304 | −690 | 334/576 |
+| 按证据压缩 | 7/18 | 298/304 | −1,767 | 298/576 |
+
+按证据压缩在共同完成组里保留的目标行最多。计入拒绝组后，保留开头记录保留的总行数更多。这些回放使用合成 Git 仓库和脚本回复，只测源码保留、请求长度和回退行为，未测模型审查准确率。
 
 ## 工程边界
 
